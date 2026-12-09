@@ -25,6 +25,21 @@ extern "C" {
 #include "core_debug.h"
 #include "mx25r6435f_driver.h"
 
+#if !defined(CORE_CRITICAL_SECTION)
+/* Provided by the core since 3.2.0 */
+static inline uint32_t core_critical_enter(void)
+{
+  uint32_t primask = __get_PRIMASK();
+  __disable_irq();
+  return primask;
+}
+
+static inline void core_critical_exit(uint32_t primask)
+{
+  __set_PRIMASK(primask);
+}
+#endif
+
 /* Private constants --------------------------------------------------------*/
 #define QSPI_QUAD_DISABLE       0x0
 #define QSPI_QUAD_ENABLE        0x1
@@ -950,6 +965,7 @@ uint8_t BSP_QSPI_LeaveDeepPowerDown(QSPI_t *obj)
   */
 __weak void BSP_QSPI_MspInit(QSPI_t *obj)
 {
+  uint32_t primask = core_critical_enter();
 #ifdef OCTOSPI
 
   /* Enable the OctoSPI memory interface clock */
@@ -978,6 +994,7 @@ __weak void BSP_QSPI_MspInit(QSPI_t *obj)
   __HAL_RCC_QSPI_FORCE_RESET();
   __HAL_RCC_QSPI_RELEASE_RESET();
 #endif /* OCTOSPI */
+  core_critical_exit(primask);
 
   /* Configure QSPI GPIO pins */
   pinmap_pinout(obj->pin_d0, PinMap_XSPI_DATA0);
@@ -1004,6 +1021,7 @@ __weak void BSP_QSPI_MspDeInit(QSPI_t *obj)
   HAL_GPIO_DeInit((GPIO_TypeDef *)STM_PORT(obj->pin_sclk), STM_GPIO_PIN(obj->pin_sclk));
   HAL_GPIO_DeInit((GPIO_TypeDef *)STM_PORT(obj->pin_ssel), STM_GPIO_PIN(obj->pin_ssel));
 
+  uint32_t primask = core_critical_enter();
 #ifdef OCTOSPI
 #if defined(OCTOSPI1)
   /* Reset the OctoSPI memory interface */
@@ -1031,6 +1049,7 @@ __weak void BSP_QSPI_MspDeInit(QSPI_t *obj)
   /* Disable the QuadSPI memory interface clock */
   __HAL_RCC_QSPI_CLK_DISABLE();
 #endif /* OCTOSPI */
+  core_critical_exit(primask);
 }
 
 /**
