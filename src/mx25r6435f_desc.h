@@ -1,6 +1,6 @@
 /**
   ******************************************************************************
-  * @file    mx25r6435f.h
+  * @file    mx25r6435f_desc.h
   * @brief   This file contains all the description of the MX25R6435F QSPI memory.
   ******************************************************************************
   * @attention

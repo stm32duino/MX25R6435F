@@ -75,11 +75,6 @@ static uint8_t qspi_setClockPrescaler(void)
   return 0;
 }
 
-/**
-  * @brief  Initializes the QSPI interface.
-  * @param  obj : pointer to QSPI_t structure
-  * @retval QSPI memory status
-  */
 uint8_t BSP_QSPI_Init(QSPI_t *obj)
 {
   if (obj == NULL) {
@@ -184,11 +179,6 @@ uint8_t BSP_QSPI_Init(QSPI_t *obj)
   return QSPI_OK;
 }
 
-/**
-  * @brief  De-Initializes the QSPI interface.
-  * @param  obj : pointer to QSPI_t structure
-  * @retval QSPI memory status
-  */
 uint8_t BSP_QSPI_DeInit(QSPI_t *obj)
 {
   XSPI_HandleTypeDef *handle = &(obj->handle);
@@ -204,14 +194,6 @@ uint8_t BSP_QSPI_DeInit(QSPI_t *obj)
   return QSPI_OK;
 }
 
-/**
-  * @brief  Reads an amount of data from the QSPI memory.
-  * @param  obj : pointer to QSPI_t structure
-  * @param  pData    : Pointer to data to be read
-  * @param  ReadAddr : Read start address
-  * @param  Size     : Size of data to read
-  * @retval QSPI memory status
-  */
 uint8_t BSP_QSPI_Read(QSPI_t *obj, uint8_t *pData, uint32_t ReadAddr, uint32_t Size)
 {
   XSPI_HandleTypeDef *handle = &(obj->handle);
@@ -273,14 +255,6 @@ uint8_t BSP_QSPI_Read(QSPI_t *obj, uint8_t *pData, uint32_t ReadAddr, uint32_t S
   return QSPI_OK;
 }
 
-/**
-  * @brief  Writes an amount of data to the QSPI memory.
-  * @param  obj : pointer to QSPI_t structure
-  * @param  pData     : Pointer to data to be written
-  * @param  WriteAddr : Write start address
-  * @param  Size      : Size of data to write
-  * @retval QSPI memory status
-  */
 uint8_t BSP_QSPI_Write(QSPI_t *obj, uint8_t *pData, uint32_t WriteAddr, uint32_t Size)
 {
   XSPI_HandleTypeDef *handle = &(obj->handle);
@@ -367,12 +341,6 @@ uint8_t BSP_QSPI_Write(QSPI_t *obj, uint8_t *pData, uint32_t WriteAddr, uint32_t
   return QSPI_OK;
 }
 
-/**
-  * @brief  Erases the specified block of the QSPI memory.
-  * @param  obj : pointer to QSPI_t structure
-  * @param  BlockAddress : Block address to erase
-  * @retval QSPI memory status
-  */
 uint8_t BSP_QSPI_Erase_Block(QSPI_t *obj, uint32_t BlockAddress)
 {
   XSPI_HandleTypeDef *handle = &(obj->handle);
@@ -429,17 +397,6 @@ uint8_t BSP_QSPI_Erase_Block(QSPI_t *obj, uint32_t BlockAddress)
   return QSPI_OK;
 }
 
-/**
-  * @brief  Erases the specified sector of the QSPI memory.
-  * @param  obj : pointer to QSPI_t structure
-  * @param  Sector : Sector address to erase (0 to 255)
-  * @retval QSPI memory status
-  * @note This function is non blocking meaning that sector erase
-  *       operation is started but not completed when the function
-  *       returns. Application has to call BSP_QSPI_GetStatus()
-  *       to know when the device is available again (i.e. erase operation
-  *       completed).
-  */
 uint8_t BSP_QSPI_Erase_Sector(QSPI_t *obj, uint32_t Sector)
 {
   XSPI_HandleTypeDef *handle = &(obj->handle);
@@ -497,11 +454,6 @@ uint8_t BSP_QSPI_Erase_Sector(QSPI_t *obj, uint32_t Sector)
   return QSPI_OK;
 }
 
-/**
-  * @brief  Erases the entire QSPI memory.
-  * @param  obj : pointer to QSPI_t structure
-  * @retval QSPI memory status
-  */
 uint8_t BSP_QSPI_Erase_Chip(QSPI_t *obj)
 {
   XSPI_HandleTypeDef *handle = &(obj->handle);
@@ -555,11 +507,6 @@ uint8_t BSP_QSPI_Erase_Chip(QSPI_t *obj)
   return QSPI_OK;
 }
 
-/**
-  * @brief  Reads current status of the QSPI memory.
-  * @param  obj : pointer to QSPI_t structure
-  * @retval QSPI memory status
-  */
 uint8_t BSP_QSPI_GetStatus(QSPI_t *obj)
 {
   XSPI_HandleTypeDef *handle = &(obj->handle);
@@ -636,11 +583,6 @@ uint8_t BSP_QSPI_GetStatus(QSPI_t *obj)
   }
 }
 
-/**
-  * @brief  Return the configuration of the QSPI memory.
-  * @param  pInfo : pointer on the configuration structure
-  * @retval QSPI memory status
-  */
 uint8_t BSP_QSPI_GetInfo(QSPI_Info *pInfo)
 {
   /* Configure the structure with the memory configuration */
@@ -653,11 +595,6 @@ uint8_t BSP_QSPI_GetInfo(QSPI_Info *pInfo)
   return QSPI_OK;
 }
 
-/**
-  * @brief  Configure the QSPI in memory-mapped mode
-  * @param  obj : pointer to QSPI_t structure
-  * @retval QSPI memory status
-  */
 uint8_t BSP_QSPI_EnableMemoryMappedMode(QSPI_t *obj)
 {
   XSPI_HandleTypeDef *handle = &(obj->handle);
@@ -737,11 +674,6 @@ uint8_t BSP_QSPI_EnableMemoryMappedMode(QSPI_t *obj)
   return QSPI_OK;
 }
 
-/**
-  * @brief  This function suspends an ongoing erase command.
-  * @param  obj : pointer to QSPI_t structure
-  * @retval QSPI memory status
-  */
 uint8_t BSP_QSPI_SuspendErase(QSPI_t *obj)
 {
   XSPI_HandleTypeDef *handle = &(obj->handle);
@@ -795,11 +727,6 @@ uint8_t BSP_QSPI_SuspendErase(QSPI_t *obj)
   return QSPI_OK;
 }
 
-/**
-  * @brief  This function resumes a paused erase command.
-  * @param  obj : pointer to QSPI_t structure
-  * @retval QSPI memory status
-  */
 uint8_t BSP_QSPI_ResumeErase(QSPI_t *obj)
 {
   XSPI_HandleTypeDef *handle = &(obj->handle);
@@ -856,11 +783,6 @@ uint8_t BSP_QSPI_ResumeErase(QSPI_t *obj)
   return QSPI_OK;
 }
 
-/**
-  * @brief  This function enter the QSPI memory in deep power down mode.
-  * @param  obj : pointer to QSPI_t structure
-  * @retval QSPI memory status
-  */
 uint8_t BSP_QSPI_EnterDeepPowerDown(QSPI_t *obj)
 {
   XSPI_HandleTypeDef *handle = &(obj->handle);
@@ -907,11 +829,6 @@ uint8_t BSP_QSPI_EnterDeepPowerDown(QSPI_t *obj)
   return QSPI_OK;
 }
 
-/**
-  * @brief  This function leave the QSPI memory from deep power down mode.
-  * @param  obj : pointer to QSPI_t structure
-  * @retval QSPI memory status
-  */
 uint8_t BSP_QSPI_LeaveDeepPowerDown(QSPI_t *obj)
 {
   XSPI_HandleTypeDef *handle = &(obj->handle);
@@ -958,11 +875,6 @@ uint8_t BSP_QSPI_LeaveDeepPowerDown(QSPI_t *obj)
   return QSPI_OK;
 }
 
-/**
-  * @brief  Initializes the QSPI MSP.
-  * @param  obj : pointer to QSPI_t structure
-  * @retval None
-  */
 __weak void BSP_QSPI_MspInit(QSPI_t *obj)
 {
   uint32_t primask = core_critical_enter();
@@ -1005,11 +917,6 @@ __weak void BSP_QSPI_MspInit(QSPI_t *obj)
   pinmap_pinout(obj->pin_ssel, PinMap_XSPI_NCS1);
 }
 
-/**
-  * @brief  De-Initializes the QSPI MSP.
-  * @param  obj : pointer to QSPI_t structure
-  * @retval None
-  */
 __weak void BSP_QSPI_MspDeInit(QSPI_t *obj)
 {
   /* QSPI CLK, CS, D0-D3 GPIO pins de-configuration  */

@@ -88,14 +88,14 @@ extern "C" {
 #endif /* OCTOSPIx */
 
 /* QSPI Error codes */
-#define QSPI_OK            ((uint8_t)0x00)
-#define QSPI_ERROR         ((uint8_t)0x01)
-#define QSPI_BUSY          ((uint8_t)0x02)
-#define QSPI_NOT_SUPPORTED ((uint8_t)0x04)
-#define QSPI_SUSPENDED     ((uint8_t)0x08)
+#define QSPI_OK            ((uint8_t)0x00) /*!< Operation succeeded */
+#define QSPI_ERROR         ((uint8_t)0x01) /*!< Operation failed */
+#define QSPI_BUSY          ((uint8_t)0x02) /*!< Memory is busy */
+#define QSPI_NOT_SUPPORTED ((uint8_t)0x04) /*!< Operation not supported */
+#define QSPI_SUSPENDED     ((uint8_t)0x08) /*!< Erase operation is suspended */
 
 /* Exported types ------------------------------------------------------------*/
-/* QSPI Info */
+/** QSPI Info */
 typedef struct {
   uint32_t FlashSize;          /*!< Size of the flash */
   uint32_t EraseSectorSize;    /*!< Size of sectors for the erase operation */
@@ -104,35 +104,142 @@ typedef struct {
   uint32_t ProgPagesNumber;    /*!< Number of pages for the program operation */
 } QSPI_Info;
 
-
+/** QSPI (or OctoSPI) interface context: HAL handle and pins */
 typedef struct {
-  XSPI_HandleTypeDef handle;
-  XSPI_TypeDef *qspi;
-  PinName pin_d0;
-  PinName pin_d1;
-  PinName pin_d2;
-  PinName pin_d3;
-  PinName pin_sclk;
-  PinName pin_ssel;
+  XSPI_HandleTypeDef handle; /*!< HAL xSPI handle */
+  XSPI_TypeDef *qspi;        /*!< xSPI peripheral instance */
+  PinName pin_d0;            /*!< IO0 pin */
+  PinName pin_d1;            /*!< IO1 pin */
+  PinName pin_d2;            /*!< IO2 pin */
+  PinName pin_d3;            /*!< IO3 pin */
+  PinName pin_sclk;          /*!< Clock pin */
+  PinName pin_ssel;          /*!< Chip select pin */
 } QSPI_t;
 
 /* Exported functions --------------------------------------------------------*/
+/**
+  * @brief  Initializes the QSPI interface.
+  * @param  obj : pointer to QSPI_t structure
+  * @retval QSPI memory status
+  */
 uint8_t BSP_QSPI_Init(QSPI_t *obj);
+
+/**
+  * @brief  De-Initializes the QSPI interface.
+  * @param  obj : pointer to QSPI_t structure
+  * @retval QSPI memory status
+  */
 uint8_t BSP_QSPI_DeInit(QSPI_t *obj);
+
+/**
+  * @brief  Reads an amount of data from the QSPI memory.
+  * @param  obj : pointer to QSPI_t structure
+  * @param  pData    : Pointer to data to be read
+  * @param  ReadAddr : Read start address
+  * @param  Size     : Size of data to read
+  * @retval QSPI memory status
+  */
 uint8_t BSP_QSPI_Read(QSPI_t *obj, uint8_t *pData, uint32_t ReadAddr, uint32_t Size);
+
+/**
+  * @brief  Writes an amount of data to the QSPI memory.
+  * @param  obj : pointer to QSPI_t structure
+  * @param  pData     : Pointer to data to be written
+  * @param  WriteAddr : Write start address
+  * @param  Size      : Size of data to write
+  * @retval QSPI memory status
+  */
 uint8_t BSP_QSPI_Write(QSPI_t *obj, uint8_t *pData, uint32_t WriteAddr, uint32_t Size);
+
+/**
+  * @brief  Erases the specified block of the QSPI memory.
+  * @param  obj : pointer to QSPI_t structure
+  * @param  BlockAddress : Block address to erase
+  * @retval QSPI memory status
+  */
 uint8_t BSP_QSPI_Erase_Block(QSPI_t *obj, uint32_t BlockAddress);
+
+/**
+  * @brief  Erases the specified sector of the QSPI memory.
+  * @param  obj : pointer to QSPI_t structure
+  * @param  Sector : Sector address to erase (0 to 255)
+  * @retval QSPI memory status
+  * @note This function is non blocking meaning that sector erase
+  *       operation is started but not completed when the function
+  *       returns. Application has to call BSP_QSPI_GetStatus()
+  *       to know when the device is available again (i.e. erase operation
+  *       completed).
+  */
 uint8_t BSP_QSPI_Erase_Sector(QSPI_t *obj, uint32_t Sector);
+
+/**
+  * @brief  Erases the entire QSPI memory.
+  * @param  obj : pointer to QSPI_t structure
+  * @retval QSPI memory status
+  */
 uint8_t BSP_QSPI_Erase_Chip(QSPI_t *obj);
+
+/**
+  * @brief  Reads current status of the QSPI memory.
+  * @param  obj : pointer to QSPI_t structure
+  * @retval QSPI memory status
+  */
 uint8_t BSP_QSPI_GetStatus(QSPI_t *obj);
+
+/**
+  * @brief  Return the configuration of the QSPI memory.
+  * @param  pInfo : pointer on the configuration structure
+  * @retval QSPI memory status
+  */
 uint8_t BSP_QSPI_GetInfo(QSPI_Info *pInfo);
+
+/**
+  * @brief  Configure the QSPI in memory-mapped mode
+  * @param  obj : pointer to QSPI_t structure
+  * @retval QSPI memory status
+  */
 uint8_t BSP_QSPI_EnableMemoryMappedMode(QSPI_t *obj);
+
+/**
+  * @brief  This function suspends an ongoing erase command.
+  * @param  obj : pointer to QSPI_t structure
+  * @retval QSPI memory status
+  */
 uint8_t BSP_QSPI_SuspendErase(QSPI_t *obj);
+
+/**
+  * @brief  This function resumes a paused erase command.
+  * @param  obj : pointer to QSPI_t structure
+  * @retval QSPI memory status
+  */
 uint8_t BSP_QSPI_ResumeErase(QSPI_t *obj);
+
+/**
+  * @brief  This function enter the QSPI memory in deep power down mode.
+  * @param  obj : pointer to QSPI_t structure
+  * @retval QSPI memory status
+  */
 uint8_t BSP_QSPI_EnterDeepPowerDown(QSPI_t *obj);
+
+/**
+  * @brief  This function leave the QSPI memory from deep power down mode.
+  * @param  obj : pointer to QSPI_t structure
+  * @retval QSPI memory status
+  */
 uint8_t BSP_QSPI_LeaveDeepPowerDown(QSPI_t *obj);
 
+/**
+  * @brief  Initializes the QSPI MSP: clocks and GPIO pins.
+  *         Weak function, it can be redefined by the application.
+  * @param  obj : pointer to QSPI_t structure
+  */
 void BSP_QSPI_MspInit(QSPI_t *obj);
+
+/**
+  * @brief  De-Initializes the QSPI MSP: clocks and GPIO pins.
+  *         Weak function, it can be redefined by the application.
+  * @param  obj : pointer to QSPI_t structure
+  */
 void BSP_QSPI_MspDeInit(QSPI_t *obj);
 
 #ifdef __cplusplus
