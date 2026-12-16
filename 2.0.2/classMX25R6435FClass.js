@@ -1,0 +1,27 @@
+var classMX25R6435FClass =
+[
+    [ "MX25R6435FClass", "classMX25R6435FClass.html#aa42c8ba810ec95a3aed596b391c3f653", null ],
+    [ "begin", "classMX25R6435FClass.html#a8284d8dd2e30afa06ca46f7df99c7ff8", null ],
+    [ "end", "classMX25R6435FClass.html#aad42e9b2a60619b79b757688db1957e3", null ],
+    [ "erase", "classMX25R6435FClass.html#ad94ed7216b432b967845b98adeb19bad", null ],
+    [ "eraseChip", "classMX25R6435FClass.html#adb55f6fda9ec4942816f86f57fdb32fb", null ],
+    [ "eraseSector", "classMX25R6435FClass.html#a913569f8903fefccc345de35e63b06ec", null ],
+    [ "info", "classMX25R6435FClass.html#a4d0451529836a73e773b9a4015f5ef5a", null ],
+    [ "length", "classMX25R6435FClass.html#a50b08dd8900fb5c77f237b111b2e219c", null ],
+    [ "mapped", "classMX25R6435FClass.html#a27907064f7f842e14fe085d2e0b6f7bf", null ],
+    [ "read", "classMX25R6435FClass.html#a7d0aefcd6f378da2cc0d11ce918d7ced", null ],
+    [ "read", "classMX25R6435FClass.html#a2508f92e975df2c666a45ae0dced7f74", null ],
+    [ "resumeErase", "classMX25R6435FClass.html#a7daa620307565c9b9353773200d50d65", null ],
+    [ "setDx", "classMX25R6435FClass.html#af4dbc2f1af024f6360fbba8a58fdf062", null ],
+    [ "setDx", "classMX25R6435FClass.html#af1e21f5b026790d6a465daf1997dd5b8", null ],
+    [ "setSCLK", "classMX25R6435FClass.html#ab81bb097017809356d64008d1d2e44fa", null ],
+    [ "setSCLK", "classMX25R6435FClass.html#af5a921552fcab26253c572720984a752", null ],
+    [ "setSSEL", "classMX25R6435FClass.html#a2e26c7fb7f711cc17ac6ee15fc502735", null ],
+    [ "setSSEL", "classMX25R6435FClass.html#a6368750e0031b4bb3bce16872912fe8a", null ],
+    [ "sleep", "classMX25R6435FClass.html#a0bde6917d9111e9def966af2bddeb443", null ],
+    [ "status", "classMX25R6435FClass.html#a2d4f9731ac45e6d2196fdc73fa4d0c2a", null ],
+    [ "suspendErase", "classMX25R6435FClass.html#a4a15d75604e37315c17f46b1d4160baa", null ],
+    [ "wakeup", "classMX25R6435FClass.html#a2ba842157ecfac05227f3b96fd3874db", null ],
+    [ "write", "classMX25R6435FClass.html#afd39f88fb4e2660f9a909e09dcad4cb8", null ],
+    [ "write", "classMX25R6435FClass.html#af18bfe52dfde8c31d685d6ac29157afd", null ]
+];
