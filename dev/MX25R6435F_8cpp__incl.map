@@ -1,0 +1,15 @@
+<map id="src/MX25R6435F.cpp" name="src/MX25R6435F.cpp">
+<area shape="rect" id="Node000001" title="MX25R6435F library for STM32 Arduino." alt="" coords="44,5,199,33"/>
+<area shape="rect" id="Node000002" href="$MX25R6435F_8h.html" title="MX25R6435F library for STM32 Arduino." alt="" coords="63,81,180,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="122,31,124,66,119,65,121,36"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="8,157,91,184"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="107,111,75,147,71,144,110,107"/>
+<area shape="rect" id="Node000004" href="$mx25r6435f__driver_8h.html" title="This file contains the common defines and functions prototypes for the mx25r6435f_driver...." alt="" coords="115,157,272,184"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="135,107,173,145,167,146,134,112"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="5,232,107,260"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="171,185,95,227,92,222,166,185"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="130,232,256,260"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="195,183,196,218,191,215,192,187"/>
+<area shape="rect" id="Node000007" href="$mx25r6435f__desc_8h.html" title="This file contains all the description of the MX25R6435F QSPI memory." alt="" coords="280,232,429,260"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="223,182,315,225,310,226,222,187"/>
+</map>

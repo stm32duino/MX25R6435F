@@ -1,0 +1,9 @@
+<map id="src/mx25r6435f_driver.h" name="src/mx25r6435f_driver.h">
+<area shape="rect" id="Node000001" title="This file contains the common defines and functions prototypes for the mx25r6435f_driver...." alt="" coords="85,5,265,33"/>
+<area shape="rect" id="Node000002" href="$MX25R6435F_8h.html" title="MX25R6435F library for STM32 Arduino." alt="" coords="13,81,153,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="145,45,101,83,98,79,149,41"/>
+<area shape="rect" id="Node000004" href="$mx25r6435f__driver_8c.html" title="This file includes a standard driver for the MX25R6435F QSPI memory." alt="" coords="178,81,356,109"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="204,40,253,80,248,81,202,45"/>
+<area shape="rect" id="Node000003" href="$MX25R6435F_8cpp.html" title="MX25R6435F library for STM32 Arduino." alt="" coords="5,157,161,184"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="85,123,86,157,80,155,81,126"/>
+</map>
