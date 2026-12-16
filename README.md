@@ -67,6 +67,9 @@ Since library version 2.0.0, xSPI pins can be defined at sketch level, using:
 
 ## Documentation
 
+The API reference is available at  
+https://stm32duino.github.io/MX25R6435F/
+
 You can find the source files at  
 https://github.com/stm32duino/MX25R6435F
 

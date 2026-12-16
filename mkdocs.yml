@@ -1,0 +1,13 @@
+site_name: MX25R6435F
+site_description: MX25R6435F Arduino library API reference
+site_url: https://stm32duino.github.io/MX25R6435F/
+repo_name: stm32duino/MX25R6435F
+repo_url: https://github.com/stm32duino/MX25R6435F
+docs_dir: api-docs/html
+
+theme:
+  name: material
+
+extra:
+  version:
+    provider: mike
